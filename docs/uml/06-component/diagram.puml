@@ -9,7 +9,7 @@ component "Prediction module" as P
 component "Scheduler module" as S
 component "Analytics module" as N
 component "Prisma client" as DB
-database SQLite
+database "SQLite (local) / PostgreSQL (Vercel)" as SQLite
 UI --> A : mutations
 A --> P
 A --> S

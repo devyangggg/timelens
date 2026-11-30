@@ -1,6 +1,6 @@
 import { chromium, expect } from '@playwright/test';
 const browser=await chromium.launch({headless:true});
-const page=await browser.newPage();
+const page=await browser.newPage({ timezoneId: process.env.DEMO_TIMEZONE || "Asia/Kolkata" });
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {
  await page.goto(process.env.DEMO_URL || 'http://localhost:3001');

@@ -1,14 +1,21 @@
 # Live demonstration deployment
 
-- **Live demo:** https://enb-compression-minerals-reasoning.trycloudflare.com
+- **Live demo:** https://timelens-ai.vercel.app
 - **GitHub Pages:** https://devyangggg.github.io/timelens/
-- **Local fallback:** http://localhost:3001
+- **Vercel project:** sybau11/timelens-ai
+- **Persistent database:** Neon PostgreSQL, `neon-coquelicot-school`
 
-The demo runs the production Next.js build on this Mac, with a Cloudflare Quick Tunnel providing public HTTPS. This is a temporary demonstration deployment, not permanent hosting. Keep this Mac awake, online, and the server/tunnel processes running through the evaluation. If the tunnel restarts it issues a new URL; update this document and `index.html` before sharing again.
+The application runs on Vercel and stores tasks and completion history in Neon PostgreSQL. It works independently of the development Mac. The previous temporary Cloudflare tunnel is no longer the submission link. All application times use IST (Asia/Kolkata).
 
-The server uses a separate `MVP/prisma/demo-evaluation.db` SQLite database. All visitors share that demonstration data. Do not enter private information. Reset demo restores the seeded fixture.
+All visitors share the same demonstration data. Reset demo restores the seeded fixture for everyone. The local SQLite database is separate from the cloud database.
 
-## Restart
+## Redeploy
+
+From `MVP/`, authenticate/link to the existing Vercel project and run `vercel deploy --prod`. `vercel.json` runs `npm run build:vercel`, which generates Prisma Client from the PostgreSQL schema and builds Next.js. Normal builds preserve database contents. DATABASE_URL is configured in Vercel. The application explicitly uses IST.
+
+See [Vercel setup](vercel-deployment.md) for database setup details. Credentials are excluded from Git and deployment uploads.
+
+## Local fallback
 
 ```bash
 cd MVP
@@ -19,12 +26,4 @@ npm run build
 DATABASE_URL=file:./demo-evaluation.db npm start -- --port 3001
 ```
 
-In another terminal, install/run Cloudflare's `cloudflared`, then:
-
-```bash
-cloudflared tunnel --url http://localhost:3001
-```
-
-Setup resets the demo data. Use it only for the demonstration database. Use `caffeinate -i` in another terminal to prevent idle sleep while presenting. If the public tunnel is unavailable, the full app remains usable at the local fallback URL.
-
-For permanent independent hosting, run this Node.js app on a host with a persistent disk for SQLite. GitHub Pages hosts only the deliverables website. Vercel's local saved login was invalid during preparation; its ephemeral filesystem also requires a database change for durable SQLite storage.
+Open http://localhost:3001. Setup resets the local demonstration database. It does not modify the cloud database.

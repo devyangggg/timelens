@@ -7,7 +7,7 @@ TimeLens AI is a local task-planning proof of concept for a university demonstra
 ## MVP features
 
 - Create, delete, and complete tasks without authentication or a separate backend.
-- Store task data and completion history in local SQLite through Prisma.
+- Store task data and completion history through Prisma: SQLite locally, Neon PostgreSQL on Vercel.
 - Explain each predicted duration with category, time-of-day, and interruption factors.
 - Build a deterministic plan from 9:00 AM using deadline, priority, and predicted duration.
 - Simulate a 35-minute delay and move the delayed task plus every later pending task.
@@ -27,7 +27,7 @@ prisma           SQLite schema and seed entry point
 tests            Focused Vitest calculation tests
 ```
 
-The browser calls Next.js server actions for mutations. Those actions use Prisma directly, then revalidate the dashboard. There is no external API, cloud service, account, or authentication layer.
+The browser calls Next.js server actions for mutations. Those actions use Prisma directly, then revalidate the dashboard. The Vercel deployment connects to Neon PostgreSQL; local development uses SQLite. There is no application account or authentication layer.
 
 ## Prediction formula
 
@@ -55,7 +55,7 @@ The seeded Technical Report history has a 1.25 category bias and three average i
 
 ## Database schema
 
-SQLite contains exactly two application models:
+The database contains exactly two application models:
 
 | Model | Purpose |
 | --- | --- |
@@ -112,7 +112,7 @@ To record a demonstration while the local server is running, use `npm run demo:r
 See [the submission checklist](docs/SUBMISSION.md) for every required file.
 
 - [GitHub Pages deliverables website](https://devyangggg.github.io/timelens/)
-- [Live demo](https://enb-compression-minerals-reasoning.trycloudflare.com) — temporary; this Mac and tunnel must remain running.
+- [Live demo](https://timelens-ai.vercel.app) — Vercel with persistent Neon PostgreSQL.
 - [Deployment and restart instructions](docs/deployment.md)
 - [Final report](docs/final/report.pdf) and [LaTeX](docs/final/report.tex)
 - [Final presentation](docs/final/presentation.pdf)

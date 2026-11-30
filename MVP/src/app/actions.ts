@@ -1,5 +1,6 @@
 "use server";
 
+import { dateAtISTTime, hourInIST, parseISTDateTime } from "@/lib/time";
 import { Priority, TaskStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { getDemoData } from "@/lib/demo-data";
@@ -39,9 +40,7 @@ function preferredTime(deadline: Date, time?: string) {
   if (!time || !/^\d{2}:\d{2}$/.test(time)) return undefined;
   const [hour, minute] = time.split(":").map(Number);
   if (hour > 23 || minute > 59) return undefined;
-  const start = new Date(deadline);
-  start.setHours(hour, minute, 0, 0);
-  return start;
+  return dateAtISTTime(deadline, hour, minute);
 }
 
 async function rebuildPendingSchedule() {
@@ -60,7 +59,7 @@ function refresh() {
 export async function createTask(input: CreateTaskInput) {
   const title = input.title?.trim();
   const category = input.category?.trim();
-  const deadline = new Date(input.deadline);
+  const deadline = parseISTDateTime(input.deadline);
   if (!title || !category || Number.isNaN(deadline.getTime())) throw new Error("Add a title, category, and valid deadline.");
 
   const estimatedMinutes = validMinutes(input.estimatedMinutes);
@@ -103,7 +102,7 @@ export async function completeTask(taskId: string, actualMinutes: number) {
         category: task.category,
         estimatedMinutes: task.estimatedMinutes,
         actualMinutes: validMinutes(actualMinutes),
-        startHour: (task.scheduledStart ?? completedAt).getHours(),
+        startHour: hourInIST(task.scheduledStart ?? completedAt),
         interruptionCount: task.interruptionCount,
         completedAt,
       },

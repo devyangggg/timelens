@@ -4,20 +4,23 @@ skinparam backgroundColor white
 skinparam shadowing false
 title TimeLens MVP — Deployment
 node "Student browser" as B {
-artifact "Dashboard UI" as UI
+artifact "React dashboard"
 }
-node "Demo host (Node.js 20+)" as H {
-node "Next.js production server :3000" as N {
-artifact "Server page and actions"
+cloud "Vercel: timelens-ai.vercel.app" as V {
+node "Next.js serverless runtime (Node.js)" as N {
+artifact "Server page and server actions"
 artifact "Prediction / Scheduler / Analytics"
-artifact "Prisma client"
+artifact "Prisma PostgreSQL client"
 }
-database "SQLite file on host disk" as DB
 }
-B --> N : HTTP(S)
-N --> DB : local file access
-note bottom of H
-Single-host MVP. Public demo tunnel forwards HTTPS.
-Host and tunnel must remain running.
+cloud "Neon: neon-coquelicot-school" as CloudDB {
+database "Persistent PostgreSQL" as DB
+}
+B --> N : HTTPS
+N --> DB : PostgreSQL over TLS
+note bottom of V
+Application timezone: Asia/Kolkata (IST).
+Independent of the development Mac.
+Local fallback uses Next.js and SQLite.
 end note
 @enduml

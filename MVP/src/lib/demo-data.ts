@@ -1,3 +1,4 @@
+import { dateAtISTTime } from "./time";
 import { Priority, TaskStatus } from "@prisma/client";
 import { predictDuration } from "@/lib/prediction";
 
@@ -5,10 +6,7 @@ type DemoClock = (hour: number, minute?: number, dayOffset?: number) => Date;
 
 function createDemoClock(now = new Date()): DemoClock {
   return (hour, minute = 0, dayOffset = 0) => {
-    const date = new Date(now);
-    date.setDate(date.getDate() + dayOffset);
-    date.setHours(hour, minute, 0, 0);
-    return date;
+    return dateAtISTTime(now, hour, minute, dayOffset);
   };
 }
 

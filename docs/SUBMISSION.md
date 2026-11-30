@@ -13,10 +13,12 @@ Tuesday, 1 December 2026 at 08:00, Lab 105.
 | 7. Test cases | [PDF](test-cases/test-cases.pdf), [LaTeX](test-cases/test-cases.tex) |
 | 8. GitHub Pages | https://devyangggg.github.io/timelens/ |
 | 9. Proposal | [LaTeX](proposal/report.tex), [report PDF](proposal/report.pdf), [presentation PDF](proposal/presentation.pdf) |
-| 10. Working demo | https://enb-compression-minerals-reasoning.trycloudflare.com — temporary host-dependent deployment; see [restart instructions](deployment.md) |
+| 10. Working demo | https://timelens-ai.vercel.app — Vercel with persistent Neon PostgreSQL; see [restart instructions](deployment.md) |
 
 The final presentation contains Introduction, Background, Problem Statement, Your Solution, and Results, in that order. The final report has a dedicated section embedding all eight UML diagrams, the Gantt chart, and the complete test cases.
 
 Journals preserve the contributions recorded by the team; no new individual activity has been invented. Historical proposal documents and diagrams describe planned scope; final artifacts describe the implemented MVP.
 
-Verification on 30 November 2026: 9/9 Vitest tests; TypeScript check; production build; public HTTPS browser smoke (create, reload, delay, complete, reset and validation); SQLite completion snapshot and seeded counts. Required PDF presence, eight UML folders, three Markdown journals, final slide order, and final-report inclusions were checked programmatically.
+Verification on 30 November 2026: 12/12 Vitest tests; TypeScript check; production build; public HTTPS browser smoke (create, reload, delay, complete, reset and validation); SQLite completion snapshot and seeded counts. Required PDF presence, eight UML folders, three Markdown journals, final slide order, and final-report inclusions were checked programmatically.
+
+Vercel verification: the production app passed the full browser smoke flow in IST and UTC browser timezones without page errors. A task survived a production redeployment and page reload, confirming persistent Neon storage. The final normal build does not reset data.

@@ -14,7 +14,9 @@
     "prisma:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
-    "setup": "npm run prisma:generate && npm run db:push && npm run db:seed"
+    "setup": "npm run prisma:generate && npm run db:push && npm run db:seed",
+    "build:vercel": "prisma generate --schema prisma/schema.postgres.prisma && next build",
+    "db:deploy": "prisma db push --schema prisma/schema.postgres.prisma"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

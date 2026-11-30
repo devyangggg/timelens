@@ -17,3 +17,8 @@ docs/.recording
 *.out
 *.snm
 *.toc
+
+.vercel
+
+.env.*
+!.env.example

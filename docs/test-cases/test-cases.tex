@@ -7,7 +7,7 @@
 \date{1 December 2026}
 \begin{document}\maketitle
 \section{Scope and execution}
-Nine existing Vitest tests passed on 30 November 2026. TypeScript checking and the production build also passed. Browser smoke checks passed through the public HTTPS URL for creation, persistence after reload, delay, completion, reset and empty-title validation. Completion history and restored fixture counts were also verified in SQLite.
+Twelve Vitest tests passed on 30 November 2026. TypeScript checking and the production build also passed. Browser smoke checks passed through https://timelens-ai.vercel.app in IST and UTC browser timezones. A task also survived a production redeployment. The smoke checks passed for creation, persistence after reload, delay, completion, reset and empty-title validation. Completion history and restored fixture counts were also verified in SQLite.
 \subsection{TC01: Cold start}
 \textbf{Input / steps:} No category history, estimate 60, afternoon.\\ \textbf{Expected:} 76 minutes, LOW confidence.\\ \textbf{Status:} Automated pass
 \subsection{TC02: Historical prediction}
@@ -34,4 +34,16 @@ Nine existing Vitest tests passed on 30 November 2026. TypeScript checking and t
 \textbf{Input / steps:} Click Reset demo.\\ \textbf{Expected:} Four pending demo tasks and seeded history restored.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
 \subsection{TC13: Validation}
 \textbf{Input / steps:} Submit empty title or invalid minutes.\\ \textbf{Expected:} Input rejected without creating task.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
+\subsection{TC14: Form timezone}
+\textbf{Input:} Parse 2026-12-01T15:00 without an offset.\\
+\textbf{Expected:} 2026-12-01T09:30:00Z (15:00 IST); explicit offsets remain unchanged.\\
+\textbf{Status:} Automated pass on a UTC host.
+\subsection{TC15: Planning day boundary}
+\textbf{Input:} UTC time 2026-11-30T23:30Z; start plan at 09:00 IST.\\
+\textbf{Expected:} Plan starts 2026-12-01T03:30Z, the correct date in IST.\\
+\textbf{Status:} Automated pass on a UTC host.
+\subsection{TC16: Prediction timezone}
+\textbf{Input:} UTC time 08:30Z (14:00 IST), and previous-day fixture offset.\\
+\textbf{Expected:} Afternoon multiplier 1.15; previous-day fixture retains 14:00 IST.\\
+\textbf{Status:} Automated pass on a UTC host.
 \end{document}

@@ -46,7 +46,7 @@ export function TaskForm({ onCreateTask }: TaskFormProps) {
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-400/10 text-xl text-cyan-300">+</span>
         <div>
           <h2 className="font-semibold text-white">Plan a task</h2>
-          <p className="text-xs text-slate-400">Your estimate is corrected using completed work.</p>
+          <p className="text-xs text-slate-400">Your estimate is corrected using completed work. Times use IST.</p>
         </div>
       </div>
       <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">

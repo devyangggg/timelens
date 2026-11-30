@@ -1,5 +1,6 @@
 "use client";
 
+import { APP_TIME_ZONE } from "@/lib/time";
 import { useState, useTransition } from "react";
 import type { DashboardActions, Priority, TaskView } from "./dashboard-types";
 
@@ -15,11 +16,11 @@ const priorityTone: Record<Priority, string> = {
 
 function date(value?: string | null, options: Intl.DateTimeFormatOptions = {}) {
   if (!value) return "Unscheduled";
-  return new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", ...options }).format(new Date(value));
+  return new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", ...options, timeZone: APP_TIME_ZONE }).format(new Date(value));
 }
 
 function deadline(value: string) {
-  return new Intl.DateTimeFormat("en-IN", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(value));
+  return new Intl.DateTimeFormat("en-IN", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: APP_TIME_ZONE }).format(new Date(value));
 }
 
 function TaskRow({ task, onCompleteTask, onDeleteTask, onSimulateDelay }: { task: TaskView } & Pick<DashboardActions, "onCompleteTask" | "onDeleteTask" | "onSimulateDelay">) {
@@ -57,7 +58,7 @@ export function DailyTimeline({ tasks, ...actions }: DailyTimelineProps) {
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 shadow-xl shadow-slate-950/20">
       <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-        <div><h2 className="font-semibold text-white">Today’s timeline</h2><p className="mt-0.5 text-xs text-slate-400">Starting at 9:00 AM · predicted durations</p></div>
+        <div><h2 className="font-semibold text-white">Today’s timeline</h2><p className="mt-0.5 text-xs text-slate-400">Starting at 9:00 AM IST · predicted durations</p></div>
         <span className="rounded-full bg-cyan-400/10 px-2.5 py-1 text-xs font-medium text-cyan-200">{pending.length} planned</span>
       </div>
       {tasks.length === 0 ? <div className="px-5 py-12 text-center text-sm text-slate-400">Your timeline is clear. Add a task to begin planning.</div> : <ul>{pending.map((task) => <TaskRow key={task.id} task={task} {...actions} />)}{completed.length > 0 && <li className="border-y border-slate-800 bg-slate-950/30 px-5 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Done today</li>}{completed.map((task) => <TaskRow key={task.id} task={task} {...actions} />)}</ul>}

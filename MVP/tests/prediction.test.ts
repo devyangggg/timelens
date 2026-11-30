@@ -8,7 +8,7 @@ import {
 } from "../src/lib/prediction";
 import type { HistoricalTask } from "../src/types/planning";
 
-const afternoon = new Date(2026, 8, 15, 14, 0);
+const afternoon = new Date("2026-09-15T14:00:00+05:30");
 const reports: HistoricalTask[] = Array.from({ length: 6 }, (_, index) => ({
   id: `report-${index}`,
   title: `Report ${index}`,
@@ -44,9 +44,9 @@ describe("predictDuration", () => {
   });
 
   it("applies the lower morning factor and higher afternoon factor", () => {
-    expect(getTimeOfDayFactor(new Date(2026, 8, 15, 9, 0))).toBe(0.95);
+    expect(getTimeOfDayFactor(new Date("2026-09-15T09:00:00+05:30"))).toBe(0.95);
     expect(getTimeOfDayFactor(afternoon)).toBe(1.15);
-    const morning = predictDuration({ category: "Technical Report", estimatedMinutes: 60, scheduledStart: new Date(2026, 8, 15, 9, 0) }, reports);
+    const morning = predictDuration({ category: "Technical Report", estimatedMinutes: 60, scheduledStart: new Date("2026-09-15T09:00:00+05:30") }, reports);
     const later = predictDuration({ category: "Technical Report", estimatedMinutes: 60, scheduledStart: afternoon }, reports);
     expect(morning.predictedMinutes).toBeLessThan(later.predictedMinutes);
   });

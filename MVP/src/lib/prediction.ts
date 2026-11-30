@@ -1,3 +1,4 @@
+import { hourInIST } from "./time";
 import type {
   Confidence,
   DateLike,
@@ -35,7 +36,7 @@ function median(values: number[]): number {
 
 export function timeOfDayFor(date?: DateLike | null): "morning" | "afternoon" | "evening" {
   if (!date) return "afternoon";
-  const hour = asDate(date).getHours();
+  const hour = hourInIST(asDate(date));
   if (hour >= 5 && hour < 12) return "morning";
   if (hour >= 12 && hour < 17) return "afternoon";
   return "evening";

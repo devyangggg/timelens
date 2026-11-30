@@ -1,3 +1,4 @@
+import { dateAtISTTime } from "./time";
 import type { DateLike, PlanningTask, ScheduleResult, ScheduledTask } from "@/types/planning";
 
 export const DAY_START_HOUR = 9;
@@ -11,9 +12,7 @@ function asDate(value: DateLike): Date {
 }
 
 function startOfPlanningDay(day: DateLike): Date {
-  const date = asDate(day);
-  date.setHours(DAY_START_HOUR, 0, 0, 0);
-  return date;
+  return dateAtISTTime(asDate(day), DAY_START_HOUR);
 }
 
 function planningDayFrom(tasks: PlanningTask[], suppliedDay?: DateLike): Date {
