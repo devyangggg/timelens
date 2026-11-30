@@ -1,5 +1,9 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,12pt]{beamer}
 \usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\usebeamerfont{page number in head/foot}\insertframenumber\,/\,\inserttotalframenumber\hspace{5mm}\vspace{3mm}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\leftmargini}{1.2em}
 \title{TimeLens AI: Final Project}
 \author{Devyang, Vansh Jain, Bhavik}
 \date{1 December 2026}
@@ -37,7 +41,7 @@
 \section{Results}
 \begin{frame}{Results}
 \begin{itemize}
-\item Twelve automated prediction and scheduling tests passed on 30 November 2026.
+\item Twelve automated prediction, scheduling and IST tests passed on 30 November 2026.
 \item TypeScript check, production build and public HTTPS browser smoke flow passed.
 \item Seeded example: 60 x 1.25 x 1.15 + 9 rounds to 95 minutes.
 \item No held-out accuracy study; one day, one shared database; no authentication.

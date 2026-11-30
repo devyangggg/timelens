@@ -2,13 +2,15 @@
 !pragma layout smetana
 skinparam backgroundColor white
 skinparam shadowing false
+hide footbox
+skinparam sequenceMessageAlign center
 title TimeLens MVP — Sequence
 actor Student
 participant Dashboard
 participant "Server actions" as Actions
 participant Prediction
 participant Scheduler
-database "Prisma / SQLite" as DB
+database "Prisma / PostgreSQL\n(SQLite locally)" as DB
 Student -> Dashboard : Submit task
 Dashboard -> Actions : createTask(input)
 Actions -> DB : findMany(history)

@@ -22,3 +22,5 @@ Journals preserve the contributions recorded by the team; no new individual acti
 Verification on 30 November 2026: 12/12 Vitest tests; TypeScript check; production build; public HTTPS browser smoke (create, reload, delay, complete, reset and validation); SQLite completion snapshot and seeded counts. Required PDF presence, eight UML folders, three Markdown journals, final slide order, and final-report inclusions were checked programmatically.
 
 Vercel verification: the production app passed the full browser smoke flow in IST and UTC browser timezones without page errors. A task survived a production redeployment and page reload, confirming persistent Neon storage. The final normal build does not reset data.
+
+Formatting review (1 December 2026): see [before/after examples and the requirement audit](format-review/README.md). All required file formats and final-report inclusions were rechecked; the live Vercel demonstration passed its browser smoke flow.

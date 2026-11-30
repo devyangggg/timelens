@@ -4,11 +4,11 @@ skinparam backgroundColor white
 skinparam shadowing false
 title TimeLens MVP — State machine
 [*] --> PENDING : task created
-PENDING --> PENDING : rebuild / update slots
-PENDING --> PENDING : delay / add 35 minutes
-PENDING --> COMPLETED : complete(actualMinutes) / save history
+PENDING : rebuild / update slots
+PENDING : delay / add 35 minutes
+PENDING -down-> COMPLETED : complete(actualMinutes)\n/ save history
 PENDING --> [*] : delete
-COMPLETED --> [*] : delete
+COMPLETED -down-> [*] : delete
 note right of COMPLETED
 Rebuilds preserve saved slots.
 Reset demo replaces all data.

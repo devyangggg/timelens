@@ -1,0 +1,71 @@
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC01: Cold start}\par\smallskip
+\textbf{Input / steps:} No category history, estimate 60, afternoon.\\ \textbf{Expected:} 76 minutes, LOW confidence.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC02: Historical prediction}\par\smallskip
+\textbf{Input / steps:} Six 60/75 report samples, 3 interruptions; estimate 60 afternoon.\\ \textbf{Expected:} 95 minutes, HIGH confidence.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC03: Time factors}\par\smallskip
+\textbf{Input / steps:} Compare morning and afternoon for same input.\\ \textbf{Expected:} Morning prediction is lower.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC04: Clamp}\par\smallskip
+\textbf{Input / steps:} Extreme actual/estimate ratio and interruptions.\\ \textbf{Expected:} Prediction capped at 3 times estimate.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC05: Deadline order}\par\smallskip
+\textbf{Input / steps:} Create tasks with noon and 17:00 deadlines.\\ \textbf{Expected:} Noon task starts first.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC06: Priority tie}\par\smallskip
+\textbf{Input / steps:} LOW at 15:00; HIGH at 15:30.\\ \textbf{Expected:} HIGH starts first.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC07: Completed slots}\par\smallskip
+\textbf{Input / steps:} Rebuild plan containing a completed task.\\ \textbf{Expected:} Completed timestamps unchanged.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC08: Delay propagation}\par\smallskip
+\textbf{Input / steps:} Delay first of three pending tasks by 35 minutes.\\ \textbf{Expected:} Its end and subsequent starts shift 35 minutes.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\clearpage
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC09: Completed delay isolation}\par\smallskip
+\textbf{Input / steps:} Delay pending task with a completed task present.\\ \textbf{Expected:} Completed start unchanged.\\ \textbf{Status:} Automated pass
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC10: Create / persist}\par\smallskip
+\textbf{Input / steps:} Create report; reload page.\\ \textbf{Expected:} Task persists and appears in timeline.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC11: Complete / analytics}\par\smallskip
+\textbf{Input / steps:} Complete pending task with actual duration.\\ \textbf{Expected:} History saved; count and analytics update.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC12: Reset}\par\smallskip
+\textbf{Input / steps:} Click Reset demo.\\ \textbf{Expected:} Four pending demo tasks and seeded history restored.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC13: Validation}\par\smallskip
+\textbf{Input / steps:} Submit empty title or invalid minutes.\\ \textbf{Expected:} Input rejected without creating task.\\ \textbf{Status:} Public HTTPS smoke pass (30 November 2026)
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC14: Form timezone}\par\smallskip
+\textbf{Input:} Parse 2026-12-01T15:00 without an offset.\\
+\textbf{Expected:} 2026-12-01T09:30:00Z (15:00 IST); explicit offsets remain unchanged.\\
+\textbf{Status:} Automated pass on a UTC host.
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC15: Planning day boundary}\par\smallskip
+\textbf{Input:} UTC time 2026-11-30T23:30Z; start plan at 09:00 IST.\\
+\textbf{Expected:} Plan starts 2026-12-01T03:30Z, the correct date in IST.\\
+\textbf{Status:} Automated pass on a UTC host.
+\end{minipage}\par
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{TC16: Prediction timezone}\par\smallskip
+\textbf{Input:} UTC time 08:30Z (14:00 IST), and previous-day fixture offset.\\
+\textbf{Expected:} Afternoon multiplier 1.15; previous-day fixture retains 14:00 IST.\\
+\textbf{Status:} Automated pass on a UTC host.
+\end{minipage}\par

@@ -31,7 +31,11 @@ class Scheduler <<module>> {
 buildSchedule(tasks)
 shiftScheduleAfterDelay(tasks, id, minutes)
 }
-Task ..> TaskHistory : completion creates snapshot (no foreign key)
-Prediction ..> TaskHistory : reads category samples
-Scheduler ..> Task : assigns slots
+Task -down..> TaskHistory : creates snapshot
+Prediction ..> TaskHistory : reads history
+Scheduler -down..> Task : assigns slots
+note bottom of TaskHistory
+Completion snapshots have no
+foreign key to current tasks.
+end note
 @enduml

@@ -14,6 +14,9 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage{caption}
+\usepackage{needspace}
+\let\originalsection\section
+\renewcommand{\section}{\Needspace{7\baselineskip}\originalsection}
 
 \hypersetup{
     colorlinks=true,
@@ -122,8 +125,10 @@ Testing & Vitest \\
 Each new task's duration is corrected using completed \texttt{TaskHistory} records from the same
 category:
 \begin{equation}
-\text{prediction} = \text{estimate} \times \text{category bias} \times \text{time-of-day factor} +
-\text{interruption overhead}
+\begin{split}
+\text{prediction} ={}& \text{estimate} \times \text{category bias} \\
+&\times \text{time-of-day factor} + \text{interruption overhead}
+\end{split}
 \end{equation}
 
 \begin{itemize}
@@ -226,6 +231,7 @@ TaskHistory & Immutable completion snapshots used for future predictions and ana
 Priority is one of \texttt{LOW}, \texttt{MEDIUM}, or \texttt{HIGH}; task status is \texttt{PENDING} or
 \texttt{COMPLETED}.
 
+\Needspace{14\baselineskip}
 \section{MVP Feature Set}
 \begin{itemize}
     \item Create, delete, and complete tasks without authentication or a separate backend.
@@ -299,10 +305,12 @@ predicts.}
 \label{fig:workload}
 \end{figure}
 
+\noindent\begin{minipage}{\linewidth}
 The mean absolute error of 13 minutes across 12 completed tasks is reported directly by the analytics
-panel and reflects the gap between each task's predicted and actual duration under the current
-category-bias and time-of-day model; it is a descriptive statistic over the seeded history rather than
+panel and reflects the gap between each task's original estimate and actual duration. It does not measure
+the prediction model's error; it is a descriptive statistic over the seeded history rather than
 a held-out test-set metric, since the MVP does not yet separate training and evaluation data.
+\end{minipage}
 
 \section{Known Limitations}
 \begin{itemize}

@@ -1,0 +1,16 @@
+task,start,end,phase
+Software bid and overview,2026-08-24,2026-08-31,Analysis
+SRS and requirements,2026-08-31,2026-09-10,Analysis
+UML and DFD package,2026-08-31,2026-09-14,Design
+Data and API design,2026-09-10,2026-09-20,Design
+Prediction design,2026-09-10,2026-09-24,Design
+Scheduling design,2026-09-10,2026-09-24,Design
+Security and privacy,2026-09-10,2026-09-20,Design
+Next.js prototype,2026-09-14,2026-09-28,Prototype
+Baseline prediction,2026-09-28,2026-10-05,Prototype
+Schedule rebuilding,2026-09-28,2026-10-05,Prototype
+MVP test and demo,2026-10-05,2026-10-12,Evaluation
+Model experiment plan,2026-09-24,2026-10-04,Evaluation
+Integration test plan,2026-09-24,2026-10-04,Evaluation
+Benchmarking,2026-10-12,2026-10-22,Evaluation
+Final report and defence,2026-10-22,2026-10-29,Evaluation

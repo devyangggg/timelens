@@ -2,25 +2,27 @@
 !pragma layout smetana
 skinparam backgroundColor white
 skinparam shadowing false
+skinparam nodesep 35
+skinparam ranksep 45
 title TimeLens MVP — Deployment
 node "Student browser" as B {
 artifact "React dashboard"
 }
-cloud "Vercel: timelens-ai.vercel.app" as V {
-node "Next.js serverless runtime (Node.js)" as N {
-artifact "Server page and server actions"
-artifact "Prediction / Scheduler / Analytics"
-artifact "Prisma PostgreSQL client"
+node "Vercel / Next.js (Node.js)" as V {
+artifact "Server page / server actions" as Actions
+artifact "Prediction / Scheduler / Analytics" as Planning
+artifact "Prisma PostgreSQL client" as Client
+Actions -[hidden]down-> Planning
+Planning -[hidden]down-> Client
 }
-}
-cloud "Neon: neon-coquelicot-school" as CloudDB {
+node "Neon" as CloudDB {
 database "Persistent PostgreSQL" as DB
 }
-B --> N : HTTPS
-N --> DB : PostgreSQL over TLS
-note bottom of V
-Application timezone: Asia/Kolkata (IST).
-Independent of the development Mac.
-Local fallback uses Next.js and SQLite.
+B -down-> V : HTTPS
+V -down-> CloudDB : PostgreSQL over TLS
+note bottom of CloudDB
+Production: timelens-ai.vercel.app
+Timezone: Asia/Kolkata (IST)
+Local fallback: Next.js + SQLite
 end note
 @enduml
