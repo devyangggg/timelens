@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Sequence
+actor Student
+participant Dashboard
+participant "Server actions" as Actions
+participant Prediction
+participant Scheduler
+database "Prisma / SQLite" as DB
+Student -> Dashboard : Submit task
+Dashboard -> Actions : createTask(input)
+Actions -> DB : findMany(history)
+DB --> Actions : history
+Actions -> Prediction : predictDuration(input, history)
+Prediction --> Actions : minutes and factors
+Actions -> DB : create task
+Actions -> DB : findMany(tasks)
+Actions -> Scheduler : buildSchedule(tasks)
+Scheduler --> Actions : schedule
+Actions -> DB : transaction(update pending slots)
+Actions -> Dashboard : revalidatePath("/")
+Dashboard --> Student : Updated plan
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Use case
+left to right direction
+actor Student
+rectangle "TimeLens MVP" {
+usecase "Create task" as C
+usecase "Predict duration" as P
+usecase "Build daily plan" as B
+usecase "Simulate delay" as D
+usecase "Complete task" as F
+usecase "View analytics" as A
+usecase "Reset demo" as R
+}
+Student --> C
+Student --> D
+Student --> F
+Student --> A
+Student --> R
+C ..> P : <<include>>
+C ..> B : <<include>>
+@enduml

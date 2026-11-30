@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Deployment
+node "Student browser" as B {
+artifact "Dashboard UI" as UI
+}
+node "Demo host (Node.js 20+)" as H {
+node "Next.js production server :3000" as N {
+artifact "Server page and actions"
+artifact "Prediction / Scheduler / Analytics"
+artifact "Prisma client"
+}
+database "SQLite file on host disk" as DB
+}
+B --> N : HTTP(S)
+N --> DB : local file access
+note bottom of H
+Single-host MVP. Public demo tunnel forwards HTTPS.
+Host and tunnel must remain running.
+end note
+@enduml

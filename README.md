@@ -69,7 +69,9 @@ SQLite contains exactly two application models:
 Use Node.js 20 or later.
 
 ```bash
-npm install
+cd MVP
+cp .env.example .env
+npm ci
 npm run setup
 npm run dev
 ```
@@ -82,7 +84,7 @@ npm test
 
 ## Demonstration sequence
 
-The recorded demonstration is available as [MP4](docs/demo.mp4) and [WebM](docs/demo.webm). To recreate it while the local server is running, use `npm run demo:record`, `npm run demo:mp4`, then `npm run db:seed` to restore the original demo state.
+To record a demonstration while the local server is running, use `npm run demo:record`, `npm run demo:mp4`, then `npm run db:seed` to restore the demo state. Recordings are not included in this submission.
 
 1. Open the seeded dashboard and point out the four planned tasks and the learning panel.
 2. Enter `Technical Report`, a `60` minute estimate, a 3:00 PM deadline, and an afternoon preferred start (the form defaults to 2:00 PM).
@@ -103,3 +105,16 @@ The recorded demonstration is available as [MP4](docs/demo.mp4) and [WebM](docs/
 - More detailed interruption capture and trend visualizations.
 - A user-controlled calibration view and richer model evaluation.
 - Optional export and calendar integrations, while keeping the core planner understandable.
+
+
+## Evaluation deliverables — 1 December 2026, 08:00, Lab 105
+
+See [the submission checklist](docs/SUBMISSION.md) for every required file.
+
+- [GitHub Pages deliverables website](https://devyangggg.github.io/timelens/)
+- [Live demo](https://enb-compression-minerals-reasoning.trycloudflare.com) — temporary; this Mac and tunnel must remain running.
+- [Deployment and restart instructions](docs/deployment.md)
+- [Final report](docs/final/report.pdf) and [LaTeX](docs/final/report.tex)
+- [Final presentation](docs/final/presentation.pdf)
+
+Rebuild documents with Tectonic and a local PlantUML jar: `PLANTUML_JAR=/path/to/plantuml.jar ./scripts/build-docs.sh`.

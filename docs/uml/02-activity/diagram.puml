@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Activity
+start
+:Enter task and preferred time;
+if (Valid input?) then (yes)
+:Read category history;
+:Calculate predicted duration;
+:Persist pending task;
+:Sort pending tasks;
+:Assign sequential slots from 09:00;
+:Persist schedule;
+:Revalidate dashboard;
+else (no)
+:Show validation error;
+endif
+stop
+@enduml

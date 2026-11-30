@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Class
+class Task <<Prisma model>> {
+id: String
+category: String
+estimatedMinutes: Int
+predictedMinutes: Int
+priority: Priority
+deadline: DateTime
+scheduledStart: DateTime?
+scheduledEnd: DateTime?
+status: TaskStatus
+actualMinutes: Int?
+}
+class TaskHistory <<Prisma model>> {
+id: String
+category: String
+estimatedMinutes: Int
+actualMinutes: Int
+startHour: Int
+interruptionCount: Int
+completedAt: DateTime
+}
+class Prediction <<module>> {
+predictDuration(input, history)
+}
+class Scheduler <<module>> {
+buildSchedule(tasks)
+shiftScheduleAfterDelay(tasks, id, minutes)
+}
+Task ..> TaskHistory : completion creates snapshot (no foreign key)
+Prediction ..> TaskHistory : reads category samples
+Scheduler ..> Task : assigns slots
+@enduml

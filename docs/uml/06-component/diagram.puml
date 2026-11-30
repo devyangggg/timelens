@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Component
+component "React dashboard" as UI
+component "Next.js server actions" as A
+component "Prediction module" as P
+component "Scheduler module" as S
+component "Analytics module" as N
+component "Prisma client" as DB
+database SQLite
+UI --> A : mutations
+A --> P
+A --> S
+A --> DB
+DB --> SQLite
+component "Server page" as Page
+Page --> DB : read
+Page --> N
+Page --> UI : props
+@enduml

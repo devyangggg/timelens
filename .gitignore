@@ -9,3 +9,11 @@ prisma/*.db
 prisma/*.db-journal
 .env.local
 docs/.recording
+
+.DS_Store
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc

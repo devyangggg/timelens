@@ -1,0 +1,16 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — State machine
+[*] --> PENDING : task created
+PENDING --> PENDING : rebuild / update slots
+PENDING --> PENDING : delay / add 35 minutes
+PENDING --> COMPLETED : complete(actualMinutes) / save history
+PENDING --> [*] : delete
+COMPLETED --> [*] : delete
+note right of COMPLETED
+Rebuilds preserve saved slots.
+Reset demo replaces all data.
+end note
+@enduml

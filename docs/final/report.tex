@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx,hyperref,longtable,booktabs,pdfpages}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{TimeLens AI: Final Project Report}
+\author{Devyang (1024030765) \\ Vansh Jain (1024030770) \\ Bhavik (1024030772)}
+\date{1 December 2026}
+\begin{document}\maketitle
+\tableofcontents\newpage
+\section{Introduction}
+TimeLens AI is a single-user task planner that corrects duration estimates using completion history and rebuilds a daily timeline when work runs late. The final delivery is the implemented Next.js MVP, not the full production architecture proposed earlier.
+\section{Background}
+Static task plans depend on estimates that often miss recurring category-specific bias. The proposal considered a larger personalized forecasting system. The prototype narrows this to an explainable statistical baseline that can be demonstrated without model training or external services.
+\section{Problem Statement}
+A student needs realistic task durations, a visible order of work, and an immediate view of the effect of a delay. The system must preserve completed tasks while adapting pending work and retain actual durations for subsequent prediction.
+\section{Your Solution}
+\subsection{Implemented architecture}
+Next.js App Router renders the dashboard. React components call server actions for create, delete, complete, delay and reset. Prisma stores Task and TaskHistory records in SQLite. Prediction, scheduling and analytics are separate TypeScript modules. No authentication, external API, feature store or trained model is implemented.
+\subsection{Requirements and persistence}
+Tasks contain title, category, estimated and predicted minutes, priority, deadline, schedule and status. Completing a task transactionally creates a historical snapshot and changes status. History has no foreign-key dependency on current tasks. Reset replaces tasks and history with demonstration fixtures.
+\subsection{Prediction}
+Prediction equals estimate multiplied by blended category bias and time-of-day factor, plus interruption overhead. The category factor is the median actual-to-estimate ratio blended with a 1.10 default until six category samples exist. Factors are 0.95 (morning), 1.15 (afternoon) and 1.05 (evening). Interruption overhead is three minutes per historical average interruption, capped at fifteen minutes. Results are rounded and clamped.
+For the seeded report category, a 60-minute afternoon estimate becomes $60\times1.25\times1.15+9=95.25$, rounded to 95 minutes. This is a deterministic worked example, not a measured accuracy improvement.
+\subsection{Scheduling}
+Pending tasks are ordered by deadline, with priority used for deadlines within two hours. Sequential slots start at 09:00. Completed tasks retain their schedule. A delay adds 35 minutes to the active task and shifts later pending tasks. The UI highlights deadline risk. Preferred time affects initial prediction; it is not a persisted availability constraint.
+\section{Results}
+On 30 November 2026, all nine existing prediction and scheduling tests passed. TypeScript checking and the optimized Next.js production build passed. The tests validate cold start, category learning, time factors, clamping, ordering, preservation of completed tasks and delay propagation. No real-user study or held-out prediction benchmark was run. A public-HTTPS browser smoke check also passed creation (95 minutes), persistence after reload, delay (130 minutes), completion, reset and empty-title validation without browser errors. Completion history and fixture restoration were verified directly in SQLite.
+\subsection{Limitations and future work}
+The MVP plans one sequential day, has no breaks or recurring tasks, and uses one shared local database. Public demonstration access is shared; reset changes the demo for all visitors. Multi-user accounts, calendar integration and trained forecasting remain future work. A temporary tunnel requires the host machine and tunnel process to remain running.
+\section{UML Diagrams, Gantt Chart and Test Cases}
+The following eight UML diagrams describe the implemented MVP. Earlier proposal diagrams are archived separately under docs/proposal/original-diagrams. The Gantt chart is the original planned timeline, not an assertion of actual milestone dates.
+\clearpage\subsection{Use case Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/01-use-case/diagram.png}
+\clearpage\subsection{Activity Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/02-activity/diagram.png}
+\clearpage\subsection{Class Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/03-class/diagram.png}
+\clearpage\subsection{Sequence Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/04-sequence/diagram.png}
+\clearpage\subsection{State machine Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/05-state/diagram.png}
+\clearpage\subsection{Component Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/06-component/diagram.png}
+\clearpage\subsection{Deployment Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/07-deployment/diagram.png}
+\clearpage\subsection{Package Diagram}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{../uml/08-package/diagram.png}
+\clearpage\subsection{Gantt Chart}
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{../gantt/gantt.png}
+\clearpage\subsection{Test Cases}
+The complete test specification and execution status follows.
+\includepdf[pages=-]{../test-cases/test-cases.pdf}
+\section{Reproduction and Live Demonstration}
+From the repository root, change directory to MVP, copy .env.example to .env if needed, run npm ci, npm run setup, npm test, npm run build and npm start. Setup resets the demo database; do not run it on data that must be retained. Open localhost:3000. Create a Technical Report task with estimate 60 and preferred time 14:00, inspect the prediction, simulate delay, complete with an actual duration and reset. Public URL and host-lifetime instructions are recorded in docs/deployment.md.
+\end{document}

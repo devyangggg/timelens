@@ -1,0 +1,18 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor white
+skinparam shadowing false
+title TimeLens MVP — Package
+package "src/app" as App
+package "src/components" as UI
+package "src/lib" as Lib
+package "src/types" as Types
+package "prisma" as Schema
+package "tests" as Tests
+App ..> UI
+App ..> Lib
+UI ..> Types
+Lib ..> Types
+Lib ..> Schema : generated client
+Tests ..> Lib : prediction and scheduler
+@enduml

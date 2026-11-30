@@ -1,0 +1,45 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\title{TimeLens AI: Final Project}
+\author{Devyang, Vansh Jain, Bhavik}
+\date{1 December 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\section{Introduction}
+\begin{frame}{Introduction}
+\begin{itemize}
+\item Adaptive task-duration planning for students.
+\item Team: Devyang 1024030765; Vansh Jain 1024030770; Bhavik 1024030772.
+\item Working single-user Next.js prototype with local SQLite persistence.
+\end{itemize}\end{frame}
+\section{Background}
+\begin{frame}{Background}
+\begin{itemize}
+\item Static plans rely on uncorrected estimates.
+\item Completion history can reveal recurring category bias.
+\item The prototype uses explainable statistics; trained ML remains future work.
+\end{itemize}\end{frame}
+\section{Problem Statement}
+\begin{frame}{Problem Statement}
+\begin{itemize}
+\item Estimate realistic duration before planning.
+\item Show the downstream effect of an overrun.
+\item Preserve completed work and learn from actual durations.
+\end{itemize}\end{frame}
+\section{Your Solution}
+\begin{frame}{Your Solution}
+\begin{itemize}
+\item React dashboard + Next.js server actions + Prisma / SQLite.
+\item Prediction = estimate x category bias x time factor + interruption overhead.
+\item Schedule pending tasks from 09:00; shift later work after a 35-minute delay.
+\item Demo: create report, inspect 95-minute prediction, delay, complete, reset.
+\end{itemize}\end{frame}
+\section{Results}
+\begin{frame}{Results}
+\begin{itemize}
+\item Nine automated prediction and scheduling tests passed on 30 November 2026.
+\item TypeScript check, production build and public HTTPS browser smoke flow passed.
+\item Seeded example: 60 x 1.25 x 1.15 + 9 rounds to 95 minutes.
+\item No held-out accuracy study; one day, one shared database; no authentication.
+\end{itemize}\end{frame}
+\end{document}
